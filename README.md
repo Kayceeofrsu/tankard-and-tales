@@ -155,12 +155,17 @@ git clone https://github.com/gnolang/gno && cd gno && make install
 gnokey generate            # save the mnemonic somewhere safe, offline
 gnokey add <account>       # then request testnet GNOT from the faucet
 
-# 3. Deploy the realm
+# 3. Deploy the realm (register a `nym-…` username first if the path
+#    uses one — see r/sys/namereg/v0; deploy authority comes from it)
 gnokey maketx addpkg -pkgpath gno.land/r/nym-kaycee042/tankardtales \
-  -pkgdir ./r/tankardtales -deposit 10000000ugnot \
-  -gas-fee 1000000ugnot -gas-wanted 10000000 -broadcast <account>
+  -pkgdir ./r/tankardtales -max-deposit 10000000ugnot \
+  -gas-fee 6000000ugnot -gas-wanted 60000000 -broadcast \
+  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 <account>
 
-# 4. Verify: open the realm in gnoweb and call Render("")
+# 4. On Onyx the package starts "inert" (parked): the GPAS approvals
+#    oracle enables it automatically — track it at
+#    https://gpas.onyx.testnets.gno.land/?path=gno.land/r/nym-kaycee042/tankardtales
+# 5. Verify: open the realm in gnoweb and call Render("")
 ```
 
 ## Project layout
