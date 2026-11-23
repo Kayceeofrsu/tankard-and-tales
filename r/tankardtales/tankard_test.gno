@@ -15,15 +15,14 @@ var (
 	dave  = testutils.TestAddress("dave")
 )
 
-// expectPanic fails the test unless fn panics.
-func expectPanic(t *testing.T, what string, fn func()) {
+// expectPanic fails the test unless fn aborts with a message containing
+// substr. The realm's public functions are entered via cross(cur), so
+// their panics cross a realm boundary and surface as aborts — a plain
+// recover() cannot catch them; uassert.AbortsContains wraps the VM's
+// revive mechanism, which can.
+func expectPanic(t *testing.T, rlm realm, substr string, fn func()) {
 	t.Helper()
-	defer func() {
-		if recover() == nil {
-			t.Fatalf("expected panic (%s), got none", what)
-		}
-	}()
-	fn()
+	uassert.AbortsContains(t, rlm, substr, fn)
 }
 
 func TestSignGuestbook(cur realm, t *testing.T) {
@@ -81,16 +80,16 @@ func TestGuestbookMultipleGuests(cur realm, t *testing.T) {
 func TestGuestbookRejectsBadInput(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(dave))
 
-	expectPanic(t, "empty name", func() {
+	expectPanic(t, cur, "display name must be 1-32 characters", func() {
 		SignGuestbook(cross(cur), "  ", "hello")
 	})
-	expectPanic(t, "name too long", func() {
+	expectPanic(t, cur, "display name must be 1-32 characters", func() {
 		SignGuestbook(cross(cur), strings.Repeat("x", MaxNameLen+1), "hello")
 	})
-	expectPanic(t, "empty message", func() {
+	expectPanic(t, cur, "message must be 1-280 characters", func() {
 		SignGuestbook(cross(cur), "Dave", " ")
 	})
-	expectPanic(t, "message too long", func() {
+	expectPanic(t, cur, "message must be 1-280 characters", func() {
 		SignGuestbook(cross(cur), "Dave", strings.Repeat("x", MaxMessageLen+1))
 	})
 

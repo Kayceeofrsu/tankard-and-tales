@@ -76,7 +76,7 @@ func TestClaimRules(cur realm, t *testing.T) {
 
 	// The poster cannot claim their own quest.
 	testing.SetRealm(testing.NewUserRealm(carol))
-	expectPanic(t, "self-claim", func() {
+	expectPanic(t, cur, "you cannot claim your own quest", func() {
 		ClaimQuest(cross(cur), idStr)
 	})
 
@@ -84,12 +84,12 @@ func TestClaimRules(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(dave))
 	ClaimQuest(cross(cur), idStr)
 	testing.SetRealm(testing.NewUserRealm(bob))
-	expectPanic(t, "claim a claimed quest", func() {
+	expectPanic(t, cur, "not open for claiming", func() {
 		ClaimQuest(cross(cur), idStr)
 	})
 
 	// Claiming a quest that does not exist panics too.
-	expectPanic(t, "unknown quest", func() {
+	expectPanic(t, cur, "no quest with id", func() {
 		ClaimQuest(cross(cur), "999999")
 	})
 }
@@ -102,7 +102,7 @@ func TestAbandonAndReclaim(cur realm, t *testing.T) {
 
 	// Only the claimer may abandon.
 	testing.SetRealm(testing.NewUserRealm(carol))
-	expectPanic(t, "abandon by stranger", func() {
+	expectPanic(t, cur, "only the claimer can abandon this quest", func() {
 		AbandonQuest(cross(cur), idStr)
 	})
 
@@ -125,7 +125,7 @@ func TestCompleteRules(cur realm, t *testing.T) {
 
 	// An unclaimed quest cannot be completed.
 	testing.SetRealm(testing.NewUserRealm(alice))
-	expectPanic(t, "complete unclaimed", func() {
+	expectPanic(t, cur, "not claimed, so it cannot be completed", func() {
 		CompleteQuest(cross(cur), idStr)
 	})
 
@@ -134,7 +134,7 @@ func TestCompleteRules(cur realm, t *testing.T) {
 
 	// Only the poster can complete it.
 	testing.SetRealm(testing.NewUserRealm(carol))
-	expectPanic(t, "complete by stranger", func() {
+	expectPanic(t, cur, "only the poster can complete this quest", func() {
 		CompleteQuest(cross(cur), idStr)
 	})
 }
@@ -150,7 +150,7 @@ func TestCancelQuestRefunds(cur realm, t *testing.T) {
 	testing.SetRealm(testing.NewUserRealm(dave))
 	ClaimQuest(cross(cur), idStr)
 	testing.SetRealm(testing.NewUserRealm(carol))
-	expectPanic(t, "cancel claimed quest", func() {
+	expectPanic(t, cur, "only an open (unclaimed) quest can be cancelled", func() {
 		CancelQuest(cross(cur), idStr)
 	})
 
@@ -184,13 +184,13 @@ func TestPostQuestPayment(cur realm, t *testing.T) {
 
 	// Sending less than the declared tip is rejected.
 	testing.SetOriginSend(chain.NewCoins(chain.NewCoin("ugnot", 1)))
-	expectPanic(t, "send does not match tip", func() {
+	expectPanic(t, cur, "send exactly the tip amount in ugnot", func() {
 		PostQuest(cross(cur), "A dubious quest", "Perfectly normal details.", 7000)
 	})
 
 	// A tip under the minimum is rejected even if the send matches.
 	testing.SetOriginSend(chain.NewCoins(chain.NewCoin("ugnot", 10)))
-	expectPanic(t, "tip below minimum", func() {
+	expectPanic(t, cur, "tip is below the minimum", func() {
 		PostQuest(cross(cur), "A cheap quest", "Perfectly normal details.", 10)
 	})
 

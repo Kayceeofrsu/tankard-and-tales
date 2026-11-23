@@ -30,7 +30,9 @@ func TestRenderBoardAndGuestbook(cur realm, t *testing.T) {
 	}
 
 	book := Render("guestbook")
-	if !strings.Contains(book, "Alice") || !strings.Contains(book, "Lovely tavern.") {
+	// Note: the sanitizer markdown-escapes the trailing period
+	// ("Lovely tavern\."), so match on the unescaped prefix.
+	if !strings.Contains(book, "Alice") || !strings.Contains(book, "Lovely tavern") {
 		t.Fatalf("guestbook render missing entry:\n%s", book)
 	}
 

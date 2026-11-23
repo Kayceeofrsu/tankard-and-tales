@@ -175,10 +175,20 @@ func writeQuestLine(b *bytes.Buffer, q *Quest) {
 	))
 }
 
+// Sortable views over the realm's rows. Gno's sort package offers the
+// classic Interface-based API (no sort.Slice), so each row type gets a
+// small named slice type implementing Len/Less/Swap.
+
+type questsByIDDesc []*Quest
+
+func (s questsByIDDesc) Len() int           { return len(s) }
+func (s questsByIDDesc) Less(i, j int) bool { return s[i].ID > s[j].ID }
+func (s questsByIDDesc) Swap(i, j int)      { s[i], s[j] = s[j], s[i] }
+
 // latestQuests returns up to n quests, newest first.
 func latestQuests(n int) []*Quest {
 	qs := allQuests()
-	sort.Slice(qs, func(i, j int) bool { return qs[i].ID > qs[j].ID })
+	sort.Sort(questsByIDDesc(qs))
 	if len(qs) > n {
 		qs = qs[:n]
 	}
@@ -190,6 +200,17 @@ type guestRow struct {
 	entry *GuestEntry
 }
 
+type guestRows []guestRow
+
+func (s guestRows) Len() int { return len(s) }
+func (s guestRows) Less(i, j int) bool {
+	if s[i].entry.Signs != s[j].entry.Signs {
+		return s[i].entry.Signs > s[j].entry.Signs
+	}
+	return s[i].addr < s[j].addr
+}
+func (s guestRows) Swap(i, j int) { s[i], s[j] = s[j], s[i] }
+
 // sortedGuests returns guestbook entries, most visits first.
 func sortedGuests(n int) []guestRow {
 	rows := make([]guestRow, 0, guestbookTree.Size())
@@ -197,12 +218,7 @@ func sortedGuests(n int) []guestRow {
 		rows = append(rows, guestRow{addr: key, entry: v.(*GuestEntry)})
 		return false
 	})
-	sort.Slice(rows, func(i, j int) bool {
-		if rows[i].entry.Signs != rows[j].entry.Signs {
-			return rows[i].entry.Signs > rows[j].entry.Signs
-		}
-		return rows[i].addr < rows[j].addr
-	})
+	sort.Sort(guestRows(rows))
 	if len(rows) > n {
 		rows = rows[:n]
 	}
@@ -214,6 +230,20 @@ type regularRow struct {
 	reg  *Regular
 }
 
+type regularRows []regularRow
+
+func (s regularRows) Len() int { return len(s) }
+func (s regularRows) Less(i, j int) bool {
+	if s[i].reg.TipsEarned != s[j].reg.TipsEarned {
+		return s[i].reg.TipsEarned > s[j].reg.TipsEarned
+	}
+	if s[i].reg.QuestsDone != s[j].reg.QuestsDone {
+		return s[i].reg.QuestsDone > s[j].reg.QuestsDone
+	}
+	return s[i].addr < s[j].addr
+}
+func (s regularRows) Swap(i, j int) { s[i], s[j] = s[j], s[i] }
+
 // sortedRegulars returns the leaderboard: tips earned, then quests done.
 func sortedRegulars(n int) []regularRow {
 	rows := make([]regularRow, 0, regularsTree.Size())
@@ -221,15 +251,7 @@ func sortedRegulars(n int) []regularRow {
 		rows = append(rows, regularRow{addr: key, reg: v.(*Regular)})
 		return false
 	})
-	sort.Slice(rows, func(i, j int) bool {
-		if rows[i].reg.TipsEarned != rows[j].reg.TipsEarned {
-			return rows[i].reg.TipsEarned > rows[j].reg.TipsEarned
-		}
-		if rows[i].reg.QuestsDone != rows[j].reg.QuestsDone {
-			return rows[i].reg.QuestsDone > rows[j].reg.QuestsDone
-		}
-		return rows[i].addr < rows[j].addr
-	})
+	sort.Sort(regularRows(rows))
 	if len(rows) > n {
 		rows = rows[:n]
 	}
