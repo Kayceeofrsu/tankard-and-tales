@@ -62,7 +62,7 @@ under a minute.
 
 ## Links (fill in at submit time)
 
-- Deployment (gnoweb): `gno.land/r/kaycee_of_web3/tankardtales` — <PASTE TESTNET GNOWEB URL>
+- Deployment (gnoweb): `gno.land/r/nym-kaycee042/tankardtales` — <PASTE TESTNET GNOWEB URL>
 - Source code: <PASTE PUBLIC GITHUB REPO URL>
 - Demo video: <PASTE VIDEO URL>
 

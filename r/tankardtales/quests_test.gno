@@ -9,7 +9,7 @@ import (
 	"gno.land/p/nt/uassert/v0"
 )
 
-const pkgPath = "gno.land/r/kaycee_of_web3/tankardtales"
+const pkgPath = "gno.land/r/nym-kaycee042/tankardtales"
 
 // fundRealm gives the realm's own account a working balance, the way a
 // real deployment accumulates escrowed tips.

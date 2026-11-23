@@ -10,7 +10,7 @@ place on the leaderboard.
 
 Built for the **Gnome Tavern Hackathon** on DoraHacks.
 
-- Realm path: `gno.land/r/kaycee_of_web3/tankardtales`
+- Realm path: `gno.land/r/nym-kaycee042/tankardtales`
 - Network: Gno.land testnet
 - Language: Gno (interpreted Go for smart contracts)
 
@@ -91,7 +91,7 @@ Rules the realm enforces, always:
 ### On gnoweb
 
 Open the realm in any gnoweb frontend for the testnet
-(`https://gno.land/r/kaycee_of_web3/tankardtales` on a testnet-configured
+(`https://gno.land/r/nym-kaycee042/tankardtales` on a testnet-configured
 instance) and use the action links on the page — sign the guestbook, post
 a quest, claim one — each link opens the call form with the function
 pre-selected.
@@ -100,22 +100,22 @@ pre-selected.
 
 ```sh
 # Sign the guestbook
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales \
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales \
   -func SignGuestbook -args "Kaycee" -args "First time here — lovely tavern." \
   -gas-fee 1000000ugnot -gas-wanted 2000000 -broadcast <account>
 
 # Post a quest — the tip rides along with -send and must match the argument
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales \
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales \
   -func PostQuest -args "Fetch the golden tankard" \
   -args "It is in the cellar. Mind the gnome." -args 5000 \
   -send 5000ugnot \
   -gas-fee 1000000ugnot -gas-wanted 3000000 -broadcast <account>
 
 # Claim, complete, abandon, cancel
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales -func ClaimQuest    -args 1 ...
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales -func CompleteQuest -args 1 ...
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales -func AbandonQuest  -args 1 ...
-gnokey maketx call -pkgpath gno.land/r/kaycee_of_web3/tankardtales -func CancelQuest   -args 1 ...
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales -func ClaimQuest    -args 1 ...
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales -func CompleteQuest -args 1 ...
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales -func AbandonQuest  -args 1 ...
+gnokey maketx call -pkgpath gno.land/r/nym-kaycee042/tankardtales -func CancelQuest   -args 1 ...
 ```
 
 ### Public functions
@@ -156,7 +156,7 @@ gnokey generate            # save the mnemonic somewhere safe, offline
 gnokey add <account>       # then request testnet GNOT from the faucet
 
 # 3. Deploy the realm
-gnokey maketx addpkg -pkgpath gno.land/r/kaycee_of_web3/tankardtales \
+gnokey maketx addpkg -pkgpath gno.land/r/nym-kaycee042/tankardtales \
   -pkgdir ./r/tankardtales -deposit 10000000ugnot \
   -gas-fee 1000000ugnot -gas-wanted 10000000 -broadcast <account>
 

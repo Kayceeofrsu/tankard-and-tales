@@ -12,7 +12,7 @@ import (
 // BaseURL is the realm's gnoweb path. It must match the module path in
 // gnomod.toml (minus the gno.land prefix) — if the deploy path changes,
 // change both together.
-const BaseURL = "/r/kaycee_of_web3/tankardtales"
+const BaseURL = "/r/nym-kaycee042/tankardtales"
 
 var router = mux.NewRouter()
 
