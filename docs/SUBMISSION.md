@@ -65,11 +65,14 @@ under a minute.
 - Deployment (gnoweb): https://onyx.testnets.gno.land/r/nym-kaycee042/tankardtales
   - Deployed on Onyx (onyx-1) 2026-11-23, addpkg tx
     `rjGnF+VtM1CZcHe6S7rSGhl7ZTPR+GP9L0IAhyYdYwA=` (height 1361003).
-  - Onyx runs the "inert" code-submission policy: the package is submitted
-    and parked on-chain, and activates when the chain's approvals oracle
-    (GPAS) passes it. Status tracker:
+  - ✅ **ENABLED and verified live 2026-11-24 ~21:00 UTC** — GPAS passed
+    the package (verdict 2026-11-24T16:59:04Z); gnoweb renders home,
+    quest board, guestbook and regulars. First guestbook entry signed
+    on-chain the same evening: `SignGuestbook` tx
+    `e+xsDCLkW0ZIiDfXuj13eENHJ933KOZWaQy8vswUO6A=` (height 1385413,
+    "Kaycee — First round at the Tankard — the tavern is open!").
+    Status tracker:
     https://gpas.onyx.testnets.gno.land/?path=gno.land/r/nym-kaycee042/tankardtales
-    (in review queue as of 2026-11-23 22:04 UTC; activation is automatic.)
 - Source code: <PASTE PUBLIC GITHUB REPO URL>
 - Demo video: <PASTE VIDEO URL>
 
