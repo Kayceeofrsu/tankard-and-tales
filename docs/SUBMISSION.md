@@ -3,8 +3,8 @@
 Event: **Gnome Tavern Hackathon | Gno.land**
 Submit at: https://dorahacks.io/hackathon/gnome-tavern (Submit Build)
 Deadline: **December 18, 2026, 01:00 UTC**
-Still needed before submitting: (1) testnet deployment link, (2) public
-repo URL, (3) demo video URL. Everything else is final below.
+Still needed before submitting: demo video URL. Deployment link and
+public repo URL are filled in below; everything else is final.
 
 ---
 
@@ -73,7 +73,7 @@ under a minute.
     "Kaycee — First round at the Tankard — the tavern is open!").
     Status tracker:
     https://gpas.onyx.testnets.gno.land/?path=gno.land/r/nym-kaycee042/tankardtales
-- Source code: <PASTE PUBLIC GITHUB REPO URL>
+- Source code: https://github.com/Kayceeofrsu/tankard-and-tales
 - Demo video: <PASTE VIDEO URL>
 
 ## Tech / tags
